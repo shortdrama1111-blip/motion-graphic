@@ -32,3 +32,4 @@ Reusable motion techniques. One file per skill, named `kebab-case.md`, using `_T
 | [blender-pane-lockup](blender-pane-lockup.md) | 3D/brand | bpy | Glowing panes lock into the mark, dissolve into the official logo in place |
 | [music-drop-alignment](music-drop-alignment.md) | audio | librosa | Offset the track so its drop hits the visual drop; duck under voice |
 | [premium-sfx](premium-sfx.md) | audio | numpy | Few designed sounds + room reverb; no UI pops/dings |
+| [continuous-zoom-journey](continuous-zoom-journey.md) | camera/transition | Canvas 2D | One camera across scales (heart line → planet → orbit → type); monotone log-zoom keys, line→horizon and planet→full-stop hand-overs |

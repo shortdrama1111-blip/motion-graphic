@@ -30,3 +30,12 @@
 - DO: when the user generates AI shots, give exact start/end frames exported from the edit; ask for no zoom/speed ramp. [epara-lights-on]
 - NOTE: AI music ignores timed structure prompts; align by offsetting the track to its own drop. [epara-lights-on]
 
+- DON'T: hold any frame still for more than ~0.5 s; keep a slow camera push/parallax/breathing light alive even while text is read (cyberoz and epara-reel were ~44% near-still). [audit 2026-12-02]
+- DON'T: repeat the same framing/scale on two beats in a row (title-top + small card, or question → object → stamp ×4); alternate macro / wide / type-as-hero. [audit 2026-12-02]
+- DON'T: transition by fading to an empty frame and fading the next beat in; carry an object or the camera from scene A into scene B. [audit 2026-12-02]
+- DO: make each frame's brightest point the hero and darken the rest; low-contrast pastel-on-pastel (std < 25) reads as template. Real contact shadows, rim light. [audit 2026-12-02]
+- DO: fill the frame: hero objects ≥ 50–60% of frame, crop edges, foreground blur layers; small cards in big empty backgrounds look cheap. [audit 2026-12-02]
+- DO: vary rhythm (fast-fast-fast-STOP), 6–12-frame hits in high-energy runs, a deliberate pause before the logo. [audit 2026-12-02]
+- DO: let the mix breathe: 150–300 ms dip/silence before key hits, LRA ~5–8 LU (our mixes were 2.5–3.3 = flat). [audit 2026-12-02]
+- DON'T: paint "city lights up" as soft blob overlays; light real windows/buildings and spill onto streets. [audit 2026-12-02, epara-lights-on]
+- DO: default to the 'One Second' approach when no brief says otherwise: one continuous camera across scales, dark stage with one warm hero light + one cool accent, big counters as type-heroes, carried hand-overs, silence before the final line. User approved it as the level to hold. [feedback 2026-12-02, one-second]

@@ -1,0 +1,14 @@
+{
+  "fps": 30,
+  "duration": 15.0,
+  "bpm": 120,
+  "heartbeats": [0.2, 2.0],
+  "pullback": [2.4, 3.4],
+  "lightning": {"start": 3.5, "end": 5.8, "count": 44},
+  "births": [6.0, 6.25, 6.5, 6.75],
+  "lightLoops": {"start": 7.6, "end": 9.7, "loops": 7.5},
+  "orbit": [10.0, 12.0],
+  "stop": [12.0, 12.4],
+  "hit": 12.4,
+  "end": 15.0
+}

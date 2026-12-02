@@ -9,3 +9,6 @@
 - 2026-11-16 — Lesson: with TTS in Albanian, brand names may get the wrong stress (epara = e-pa-RÁ). User's call: never speak the brand in VO; keep it on screen. Ask early how the brand name is pronounced.
 - 2026-11-16 — Ingested Amazon 'From A to Z' prompt: dark-hero-stage preset, 3 transitions, 5 skills, lessons (frame-0 motion, real 9:16 re-layout, real objects, hero-hit spacing). Higgsfield affiliate content ignored.
 - 2026-11-16 — Photoreal Hybrid method proven on epara 'Qyteti ndizet' (approved): new preset, 7 skills, lessons; Tinder 'Lights On' reference filed.
+- 2026-12-02 — Self-audit of cyberoz, epara-reel, epara-lights-on (ideas/audit-2026-12-02/AUDIT.md): too much dead time, repeated framing, flat lighting, fade-to-empty transitions, flat mix. 8 rules added to 07-do-dont.
+- 2026-12-02 — projects/one-second: first piece built to the audit rules (continuous zoom, carried hand-overs, silence before the hit). Near-still 1.6 s/15 vs 6.6 s on cyberoz. New skill: continuous-zoom-journey. Engine: deterministic canvas renderer (Python Playwright) since Remotion isn't installed locally.
+- 2026-12-02 — User approved projects/one-second ('perfekte, më pëlqen shumë ky stil'): it sets the quality bar; its approach is now a default in 07-do-dont.
