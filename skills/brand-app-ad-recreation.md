@@ -74,3 +74,10 @@ Ends on the official logo after a 150 ms breath, with "Spec ad · not affiliated
 v1 had a sound on every move (ticks on tiles, typing, counter, stars, pops): the user found it **too many and annoying**.
 v2: only **presses** (a soft tap at 0.22), **big carried transitions** (dark whoosh 200–3500 Hz at 0.10–0.18), and **three hits** (the wings drop with a
 crunch, the title hit, the logo), SFX bus × 0.7, light reverb. The music carries the rest.
+
+## Voice-over (user feedback 2026-12-04)
+- English: free Kokoro (`audio/vo/take.py`, narrator bm_george 0.92 as **one** continuous read, reactions af_heart), cut at the take's own pauses.
+- Albanian: every free engine was rejected; **ElevenLabs `eleven_v4`** with the user's OK (George narrator + Sarah reactions, 2 takes each, ~900 credits)
+  was approved for posting. It returns word timings: cut each line at the take's pauses (`silencedetect -38 dB`), take the best take per line,
+  and split a long line so its key word lands on its picture ("porosite" on the order tap, "qejf" on the big word). A slogan that runs past the end: atempo 1.15.
+- Picture stays, voice moves: `audio/mix_sq.py` places lines on the existing cut; music ducked 9 dB under the voice. Check clarity with `ig-personal/tools/vo_check.py`.

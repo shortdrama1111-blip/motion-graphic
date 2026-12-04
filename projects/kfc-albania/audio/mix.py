@@ -7,7 +7,7 @@ Clock: 86.96 BPM (beat = 0.69 s), bar 1 at 0 s, so the deals lift (f414 = 13.80 
   13.80-31.60 lift: brighter pad, open hats, lead pluck
   31.60-31.74 the breath: music down 14 dB          31.74 logo: warm low hit + crunch tail, then the pad rings out
 SFX: every visible move has a cause on screen (times = global, from the scene files).
-VO: the user's Albanian recording goes in later (duck 9 dB under it); until then no guide voice.
+VO: English, free Kokoro (audio/vo/take.py): narrator bm_george 0.92 as one read + af_heart reactions; music ducked 9 dB under it.
 Writes audio/mix-raw.wav, then python -I audio/mix.py && ffmpeg loudnorm → hf/assets/audio/mix.wav (-14 LUFS / -1 dBTP).
 """
 import pathlib, wave
@@ -206,14 +206,50 @@ S(thump(60, 0.08, 0.3), 25.32, 0.25); S(crunch(0.4, 60), 25.32, 0.25)   # title 
 SOFT(0.45, 28.42, 0.16)                       # push through into the hero
 S(crunch(0.6, 40), LOGO + 0.02, 0.15)
 
+# ---------------- English VO (Kokoro, free): one narrator read (bm_george 0.92) cut at its own pauses + af_heart reactions ----------------
+import subprocess, json as _json
+def _load(path):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True).stdout
+    x = np.frombuffer(raw, np.float32).astype(float); x = filt(x, lo=90, hi=12000)
+    return x
+VO = ROOT / 'audio' / 'vo'
+NAR = _load(VO / 'narrator.wav'); NAR /= np.max(np.abs(NAR)) + 1e-9; NAR = np.tanh(NAR * 2.0) / np.tanh(2.0)
+SEG = _json.load(open(VO / 'narrator.json'))
+# (take from, take to, film start) — lines placed on their pictures; "tastier" lands on the title hit, "happier" on "qejf."
+PLACE = [(SEG[0][0], SEG[0][1], 0.25),    # Some days need a little more flavor.
+         (SEG[1][0], SEG[1][1], 3.45),    # Your usual.
+         (SEG[2][0], SEG[2][1], 4.50),    # With extra wings?
+         (SEG[3][0], SEG[3][1], 6.95),    # With the KFC app, make it yours, and order ahead.
+         (SEG[4][0], SEG[4][1], 11.10),   # Pick it up your way.
+         (SEG[5][0], SEG[5][1], 14.00),   # Find deals worth sharing.
+         (SEG[6][0], SEG[6][1], 16.95),   # And earn points toward more of your favorites.
+         (SEG[7][0], SEG[7][1], 23.95),   # So a busy day gets a little tastier.
+         (SEG[8][0], SEG[9][1], 27.90),   # A little tap. A little happier.
+         (SEG[10][0], SEG[10][1], 31.85)] # KFC. It's finger lickin' good.
+REACT = [('uhhuh', 5.62), ('nice', 12.85), ('good', 22.55)]
+VL = np.zeros(N); duck = np.ones(N)
+def _place(v, t0, g=1.0):
+    f = int(0.012 * SR); v = v.copy(); v[:f] *= np.linspace(0, 1, f); v[-f:] *= np.linspace(1, 0, f)
+    i0 = int(t0 * SR); n = min(len(v), N - i0); VL[i0:i0 + n] += v[:n] * g
+    d0, d1 = int((t0 - 0.1) * SR), min(N, int((t0 + len(v) / SR + 0.15) * SR))
+    duck[d0:d1] = np.minimum(duck[d0:d1], 10 ** (-9 / 20))
+for a0, a1, t0 in PLACE: _place(NAR[int((a0 - 0.03) * SR):int((a1 + 0.08) * SR)], t0 - 0.03)
+for k, t0 in REACT:
+    r = _load(VO / f'react-{k}.wav'); r /= np.max(np.abs(r)) + 1e-9
+    _place(np.tanh(r * 2.0) / np.tanh(2.0), t0, 0.8)
+k = int(0.25 * SR); duck = np.convolve(duck, np.ones(k) / k, mode='same')
+
 # ---------------- breath + master ----------------
 gain = np.ones(N)
 b0 = int(BREATH * SR); b1 = int(LOGO * SR)
 gain[b0:b1] = 10 ** (-14 / 20)
 k = int(0.03 * SR); gain = np.convolve(gain, np.ones(k) / k, mode='same'); gain[-k:] = 1
+gain = gain * duck
 mus = np.stack([L, R], 1) * gain[:, None]
 sfx = np.stack([SL, SR_], 1)
 mix = mus + reverb((L + R) / 2 * gain, 1.4, 0.14) + sfx * 0.7 + reverb((SL + SR_) / 2, 1.0, 0.06)
+pk_pre = np.max(np.abs(mix))
+mix += np.stack([VL, VL], 1) * (0.6 * pk_pre) + reverb(VL, 0.6, 0.04) * 0.6 * pk_pre
 fi = int(0.004 * SR); mix[:fi] *= np.linspace(0, 1, fi)[:, None]
 fo = int(0.4 * SR); mix[-fo:] *= np.linspace(1, 0, fo)[:, None]
 mix = mix / np.max(np.abs(mix)) * 0.75
