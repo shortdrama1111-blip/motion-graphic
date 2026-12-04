@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="sq">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Inter"; src: url("assets/fonts/inter-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/inter-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+      @font-face { font-family: "Archivo Black"; src: url("assets/fonts/ArchivoBlack-400.woff2") format("woff2"); font-weight: 400; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #F5002B; }
+      #main-root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      #grain { position: absolute; inset: 0; z-index: 50; pointer-events: none; }
+      #grain-tex {
+        position: absolute; inset: -200px; opacity: 0.06; mix-blend-mode: overlay;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+        background-size: 320px 320px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- KFC app spec film, 34 s. Scenes per MASTER-PROMPT.md §2. -->
+    <div id="main-root" data-composition-id="main" data-start="0" data-duration="34"
+      data-width="1080" data-height="1920">
+      <div id="open" data-composition-id="open" data-composition-src="compositions/open.html"
+        data-start="0" data-duration="4.37" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920"></div>
+      <div id="wings" data-composition-id="wings" data-composition-src="compositions/wings.html"
+        data-start="4.37" data-duration="4.68" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920"></div>
+      <div id="order" data-composition-id="order" data-composition-src="compositions/order.html"
+        data-start="9.05" data-duration="4.75" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920"></div>
+      <div id="look" data-composition-id="look" data-composition-src="compositions/look.html"
+        data-start="13.8" data-duration="4.3" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920"></div>
+      <div id="rewards" data-composition-id="rewards" data-composition-src="compositions/rewards.html"
+        data-start="18.1" data-duration="4.93" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920"></div>
+      <div id="day" data-composition-id="day" data-composition-src="compositions/day.html"
+        data-start="23.03" data-duration="5.95" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920"></div>
+      <div id="end" data-composition-id="end" data-composition-src="compositions/end.html"
+        data-start="28.98" data-duration="5.02" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920"></div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="34" data-track-index="5"></audio>
+      <div id="grain" class="clip" data-start="0" data-duration="34" data-track-index="2" data-layout-ignore>
+        <div id="grain-tex"></div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#grain-tex", { backgroundPosition: "0px 0px" },
+        { backgroundPosition: "4130px 2910px", duration: 34, ease: "steps(510)" }, 0);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

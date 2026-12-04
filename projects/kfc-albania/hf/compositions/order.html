@@ -1,0 +1,183 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #F5002B; font-family: "Inter", sans-serif; color: #1b1b1b; }
+    /* 9: P02 + order card */
+    #r-s9 { position: absolute; inset: 0; overflow: hidden; }
+    #r-p02 { position: absolute; left: 0; top: -8px; width: 1080px; height: 1935px; transform-origin: 50% 55%; }
+    #r-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(30,0,4,0) 45%, rgba(30,0,4,0.35)); }
+    #r-card { position: absolute; left: 130px; top: 960px; width: 820px; height: 540px; border-radius: 34px; background: #FFF8F0;
+      box-shadow: 0 40px 80px rgba(60,0,10,0.40), 0 10px 22px rgba(60,0,10,0.25), inset 0 1px 0 #fff; }
+    #r-h { position: absolute; left: 48px; top: 44px; font: 700 46px/1 "Inter"; }
+    .r-row { position: absolute; left: 48px; right: 48px; height: 100px; font: 700 36px/100px "Inter"; border-bottom: 2px solid #EFE2D9; }
+    .r-row img { position: absolute; left: 0; top: 10px; height: 80px; }
+    .r-row b { position: absolute; left: 120px; font-weight: 700; }
+    .r-row i { position: absolute; right: 0; font-style: normal; color: #F5002B; }
+    #r-pill { position: absolute; left: 48px; top: 382px; width: 724px; height: 112px; border-radius: 56px; background: #F5002B; color: #fff;
+      font: 700 40px/112px "Inter"; text-align: center; overflow: hidden; box-shadow: 0 10px 20px rgba(160,0,20,0.28); }
+    #r-pill-ok { position: absolute; inset: 0; background: #1b1b1b; opacity: 0; }
+    #r-pill-t1, #r-pill-t2 { position: absolute; inset: 0; }
+    #r-pill-t2 { opacity: 0; }
+    /* 10: map */
+    #r-s10 { position: absolute; inset: 0; perspective: 1600px; perspective-origin: 50% 30%; }
+    #r-map { opacity: 0; position: absolute; left: -200px; top: -200px; width: 1480px; height: 2320px; transform-origin: 900px 1020px; background: #EFE8E0; }
+    #r-search { position: absolute; left: 90px; top: 190px; width: 900px; height: 116px; border-radius: 58px; background: #fff;
+      box-shadow: 0 18px 40px rgba(60,20,10,0.20); font: 700 40px/116px "Inter"; color: #1b1b1b; }
+    #r-search svg { position: absolute; left: 40px; top: 34px; }
+    #r-search span { position: absolute; left: 112px; }
+    #r-pin { position: absolute; left: 640px; top: 640px; width: 140px; height: 176px; transform-origin: 50% 100%; opacity: 0; }
+    #r-pin-logo { position: absolute; left: 22px; top: 22px; width: 96px; height: 96px; border-radius: 50%; background: #fff; overflow: hidden; }
+    #r-pin-logo img { position: absolute; left: 9px; top: 12px; width: 78px; }
+    #r-me { position: absolute; left: 352px; top: 1372px; width: 56px; height: 56px; border-radius: 50%; background: #2F6BFF; border: 8px solid #fff;
+      box-shadow: 0 6px 14px rgba(0,30,120,0.35); }
+    #r-me-halo { position: absolute; left: 300px; top: 1320px; width: 160px; height: 160px; border-radius: 50%; background: rgba(47,107,255,0.18); }
+    /* 11: pickup cards */
+    #r-s11 { position: absolute; inset: 0; }
+    #r-red { position: absolute; inset: 0; background: #F5002B; }
+    #r-lift { position: absolute; inset: 0; background: radial-gradient(60% 40% at 50% 60%, rgba(255,255,255,0.13), rgba(255,255,255,0)); }
+    #r-t1 { position: absolute; left: 92px; top: 200px; font: 700 70px/1 "Inter"; color: #fff; }
+    #r-t2 { position: absolute; left: 82px; top: 282px; font: 400 128px/0.95 "Archivo Black"; color: #fff; letter-spacing: -4px; }
+    #r-stage { position: absolute; inset: 0; perspective: 1800px; perspective-origin: 50% 60%; }
+    .r-pc { position: absolute; left: 320px; top: 700px; width: 440px; height: 660px; border-radius: 30px; overflow: hidden; background: #ddd;
+      box-shadow: 0 30px 60px rgba(70,0,10,0.40), 0 8px 18px rgba(70,0,10,0.25); transform-origin: 50% 50%; }
+    .r-pc img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    .r-lab { position: absolute; left: 24px; right: 24px; bottom: 24px; height: 84px; border-radius: 42px; background: #fff; color: #1b1b1b;
+      font: 700 34px/84px "Inter"; text-align: center; overflow: hidden; }
+    #r-sel { position: absolute; inset: 0; background: #F5002B; color: #fff; opacity: 0; }
+
+    #r-cursor { position: absolute; left: 0; top: 0; width: 120px; height: 140px; transform-origin: 30% 8%; opacity: 0; z-index: 20;
+      filter: drop-shadow(0 8px 10px rgba(0,0,0,0.30)); }
+    .r-rip { position: absolute; left: 0; top: 0; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%;
+      border: 5px solid rgba(255,248,240,0.95); opacity: 0; z-index: 19; }
+  </style>
+
+  <div id="root" data-composition-id="order" data-width="1080" data-height="1920">
+    <!-- 9: order ahead over P02 (0–1.2) -->
+    <div id="r-s9" class="clip" data-start="0" data-duration="1.2" data-track-index="1">
+      <img id="r-p02" src="assets/plates/P02.jpg" alt="" />
+      <div id="r-shade"></div>
+      <div id="r-card" data-layout-allow-overlap>
+        <div id="r-h">Porosia jote</div>
+        <div class="r-row" style="top:120px"><img src="assets/products/K2.png" alt="" /><b>Zinger · Pikante</b><i>×1</i></div>
+        <div class="r-row" style="top:228px"><img src="assets/products/K3.png" alt="" /><b>Krahë pikantë</b><i>×2</i></div>
+        <div id="r-pill"><div id="r-pill-ok"></div><div id="r-pill-t1">Porosit që përpara</div><div id="r-pill-t2">U porosit ✓</div></div>
+      </div>
+    </div>
+
+    <!-- 10: rise to the map (0.9–2.3) -->
+    <div id="r-s10" class="clip" data-start="0.9" data-duration="1.4" data-track-index="2">
+      <div id="r-map">
+        <svg width="1480" height="2320" viewBox="0 0 1480 2320">
+          <!-- park + river (Lana-like), streets: a tilted grid and two boulevards; no real names or shops -->
+          <path d="M 120 1700 L 620 1640 L 700 1980 L 180 2100 Z" fill="#D5E8CB" />
+          <path d="M 980 260 L 1300 230 L 1340 560 L 1010 600 Z" fill="#D5E8CB" />
+          <path d="M -40 1180 C 260 1120 420 1260 700 1200 S 1180 1040 1540 1120" fill="none" stroke="#B9D4E6" stroke-width="56" />
+          <g stroke="#FFFFFF" stroke-linecap="round" fill="none">
+            <g stroke-width="22" transform="rotate(-14 740 1160)">
+              <path d="M -300 400 H 1800" /><path d="M -300 620 H 1800" /><path d="M -300 860 H 1800" /><path d="M -300 1480 H 1800" />
+              <path d="M -300 1700 H 1800" /><path d="M -300 1930 H 1800" /><path d="M -300 2160 H 1800" />
+              <path d="M 100 -200 V 2600" /><path d="M 330 -200 V 2600" /><path d="M 560 -200 V 2600" /><path d="M 1010 -200 V 2600" />
+              <path d="M 1240 -200 V 2600" /><path d="M 1460 -200 V 2600" />
+            </g>
+            <path d="M -40 1880 L 1540 360" stroke-width="40" />
+            <path d="M 790 -40 L 760 2400" stroke-width="40" />
+          </g>
+          <!-- route: user dot → pin -->
+          <path d="M 580 1600 L 700 1480 L 800 1280 L 960 1100 L 920 900" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"
+            id="r-rc" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" />
+          <path d="M 580 1600 L 700 1480 L 800 1280 L 960 1100 L 920 900" fill="none" stroke="#F5002B" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"
+            id="r-route" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" />
+        </svg>
+        <div id="r-me-halo" style="left:500px; top:1520px"></div>
+        <div id="r-me" style="left:552px; top:1572px"></div>
+        <div id="r-pin" style="left:850px; top:724px">
+          <svg width="140" height="176" viewBox="0 0 140 176"><path d="M70 172 C 50 140 4 110 4 70 A 66 66 0 1 1 136 70 C 136 110 90 140 70 172 Z" fill="#F5002B" stroke="#fff" stroke-width="5"/></svg>
+          <div id="r-pin-logo"><img src="assets/brand/KFC_Logo_2026.svg" alt="KFC" /></div>
+        </div>
+      </div>
+      <div id="r-search">
+        <svg width="48" height="48" viewBox="0 0 48 48"><circle cx="20" cy="20" r="14" fill="none" stroke="#1b1b1b" stroke-width="5"/><path d="M31 31 L44 44" stroke="#1b1b1b" stroke-width="5" stroke-linecap="round"/></svg>
+        <span>Gjej një KFC</span>
+      </div>
+    </div>
+
+    <!-- 11: pick it up your way (2.0–4.75) -->
+    <div id="r-s11" class="clip" data-start="2.0" data-duration="2.75" data-track-index="3">
+      <div id="r-red"></div>
+      <div id="r-lift"></div>
+      <div id="r-t1">Merre</div>
+      <div id="r-t2">si të vjen.</div>
+      <div id="r-stage" data-layout-allow-overlap>
+        <div class="r-pc" id="r-c1"><img src="assets/plates/P05.jpg" alt="" /><div class="r-lab">Në banak</div></div>
+        <div class="r-pc" id="r-c3"><img src="assets/plates/P07b.jpg" alt="" /><div class="r-lab">Dërgesë</div></div>
+        <div class="r-pc" id="r-c2"><img src="assets/plates/P07a.jpg" alt="" /><div class="r-lab"><div id="r-sel">Drive-thru u zgjodh ✓</div><span>Drive-thru</span></div></div>
+      </div>
+    </div>
+
+    <div class="r-rip" id="r-rip1"></div>
+    <div class="r-rip" id="r-rip2"></div>
+    <svg id="r-cursor" viewBox="0 0 80 92"><path d="M 30 6 C 30 1 38 1 38 6 L 38 36 L 40 36 L 40 28 C 40 23 48 23 48 28 L 48 38 L 50 38 L 50 32 C 50 27 58 27 58 32 L 58 42 L 60 42 L 60 38 C 60 33 68 33 68 38 L 68 60 C 68 75 60 86 45 86 L 38 86 C 30 86 24 82 20 76 L 7 56 C 4 50 11 45 16 50 L 30 62 Z" fill="#fff" stroke="#111" stroke-width="3.2" stroke-linejoin="round"/></svg>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const tip = (x, y) => ({ x: x - 51, y: y - 2 });
+
+      // ===== 9: the card lands on the plate and rises; tap "Porosit" at global 9.60 = local 0.55 =====
+      tl.fromTo("#r-p02", { scale: 1.06 }, { scale: 1.0, duration: 1.2, ease: "power1.out" }, 0);
+      tl.fromTo("#r-card", { scale: 0.7, y: 120 }, { scale: 1, y: 0, duration: 0.34, ease: "back.out(1.3)" }, 0);
+      tl.fromTo("#r-card", { rotation: 0 }, { rotation: -1.2, duration: 0.6, ease: "sine.inOut", immediateRender: false }, 0.34);
+      tl.fromTo("#r-cursor", { ...tip(1000, 1900), opacity: 0 }, { ...tip(570, 1400), opacity: 1, duration: 0.3, ease: "power3.out" }, 0.18);
+      tl.to("#r-cursor", { scale: 0.86, duration: 0.07, ease: "power2.in" }, 0.52);
+      tl.to("#r-cursor", { scale: 1, duration: 0.14, ease: "back.out(3)" }, 0.59);
+      tl.fromTo("#r-rip1", { x: 570, y: 1400, scale: 0.3, opacity: 1 }, { scale: 1.3, opacity: 0, duration: 0.36, ease: "power2.out", immediateRender: false }, 0.55);
+      tl.fromTo("#r-pill-ok", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 0.57);
+      tl.fromTo("#r-pill-t1", { opacity: 1, y: 0 }, { opacity: 0, y: -30, duration: 0.14 }, 0.57);
+      tl.fromTo("#r-pill-t2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 0.62);
+      tl.to("#r-cursor", { ...tip(900, 1800), opacity: 0, duration: 0.2, ease: "power2.in" }, 0.78);
+      // rise out: plate + card fall away and shrink
+      tl.fromTo("#r-s9", { scale: 1, opacity: 1 }, { scale: 0.55, opacity: 0, duration: 0.3, ease: "power2.in" }, 0.9);
+
+      // ===== 10: map, drone tilt 15° → 0, route draws to the pin =====
+      tl.fromTo("#r-map", { scale: 1.7, rotationX: 18 }, { scale: 1.0, rotationX: 0, duration: 0.6, ease: "power3.out" }, 0.9);
+      tl.fromTo("#r-map", { opacity: 0 }, { opacity: 1, duration: 0.12, immediateRender: false }, 0.96);
+      tl.fromTo("#r-search", { y: -200, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(1.5)" }, 1.02);
+      tl.fromTo("#r-me-halo", { scale: 0.6, opacity: 0.9 }, { scale: 1.5, opacity: 0, duration: 0.7, ease: "power1.out" }, 1.1);
+      tl.fromTo(["#r-rc", "#r-route"], { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.5, ease: "power2.inOut" }, 1.2);
+      tl.fromTo("#r-pin", { y: -160, scale: 0.5, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.4)" }, 1.55);
+      tl.fromTo("#r-map", { scale: 1.0 }, { scale: 1.12, duration: 0.8, ease: "sine.in", immediateRender: false }, 1.5);
+
+      // ===== 11: the pin opens into three cards (red comes in around them) =====
+      tl.fromTo("#r-red", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 2.0);
+      tl.fromTo("#r-lift", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.1);
+      tl.fromTo("#r-t1", { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 2.12);
+      tl.fromTo("#r-t2", { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(1.6)" }, 2.16);
+      // pin sits at ≈ (722, 686) on screen after the map push; cards are centred at (540, 1030)
+      const fan = [["#r-c1", -300, 40, -11], ["#r-c3", 300, 40, 11], ["#r-c2", 0, 0, 0]];
+      fan.forEach(([id, x, y, r], i) => {
+        tl.fromTo(id, { x: 182, y: -344, scale: 0.12, rotation: 0, opacity: 0 },
+          { x, y, scale: 1, rotation: r, opacity: 1, duration: 0.42, ease: "back.out(1.3)" }, 2.02 + i * 0.06);
+      });
+      tl.fromTo("#r-c1", { y: 40 }, { y: 20, duration: 0.6, ease: "sine.inOut", immediateRender: false }, 2.5);
+      tl.fromTo("#r-c3", { y: 40 }, { y: 60, duration: 0.6, ease: "sine.inOut", immediateRender: false }, 2.5);
+      // Drive-thru comes forward and tilts in 3D; the other two step back
+      tl.fromTo("#r-c2", { scale: 1, rotationY: 0, z: 0 }, { scale: 1.22, rotationY: -12, z: 80, y: -40, duration: 0.4, ease: "power3.out", immediateRender: false }, 2.9);
+      tl.fromTo("#r-c2", { rotationY: -12 }, { rotationY: 6, duration: 0.9, ease: "sine.inOut", immediateRender: false }, 3.3);
+      tl.fromTo("#r-c1", { x: -300, scale: 1, opacity: 1 }, { x: -390, scale: 0.88, opacity: 0.75, duration: 0.4, ease: "power3.out", immediateRender: false }, 2.92);
+      tl.fromTo("#r-c3", { x: 300, scale: 1, opacity: 1 }, { x: 390, scale: 0.88, opacity: 0.75, duration: 0.4, ease: "power3.out", immediateRender: false }, 2.92);
+      // tap on the Drive-thru label (≈ 540, 1330 after the 1.22 scale)
+      tl.fromTo("#r-cursor", { ...tip(1000, 1900), opacity: 0 }, { ...tip(560, 1336), opacity: 1, duration: 0.34, ease: "power3.out", immediateRender: false }, 3.25);
+      tl.to("#r-cursor", { scale: 0.86, duration: 0.07, ease: "power2.in" }, 3.62);
+      tl.to("#r-cursor", { scale: 1, duration: 0.14, ease: "back.out(3)" }, 3.69);
+      tl.fromTo("#r-rip2", { x: 560, y: 1336, scale: 0.3, opacity: 1 }, { scale: 1.3, opacity: 0, duration: 0.36, ease: "power2.out", immediateRender: false }, 3.65);
+      tl.fromTo("#r-sel", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 3.67);
+      tl.to("#r-cursor", { ...tip(980, 1800), opacity: 0, duration: 0.22, ease: "power2.in" }, 3.95);
+      // out: the chosen card flies at the camera into the restaurant plate
+      tl.fromTo("#r-c2", { scale: 1.22, rotationY: 6, y: -40 }, { scale: 3.4, rotationY: 0, y: 0, duration: 0.36, ease: "power3.in", immediateRender: false }, 4.39);
+      tl.fromTo(["#r-c1", "#r-c3"], { opacity: 0.75 }, { opacity: 0, duration: 0.2, immediateRender: false }, 4.39);
+      tl.fromTo(["#r-t1", "#r-t2"], { opacity: 1 }, { opacity: 0, duration: 0.2, immediateRender: false }, 4.39);
+
+      window.__timelines["order"] = tl;
+    })();
+  </script>
+</template>

@@ -9,6 +9,7 @@
 - Loudness target (e.g. -14 LUFS for social):
 
 ## Rules from references
+- **Fewer sounds in brand ads with music (KFC, 2026-12-04, user: "too many, annoying"):** ticks on tiles, typing, counters, stars and pops were too much. Keep presses (soft tap), the big carried transitions (dark whoosh) and 2–3 hits; let the music carry the rest. The rule below is for SFX-only pieces with no music bed.
 - **Every visible move has a sound** (WhatsApp ad: 95 cues in 24 s). Tie sounds to the brand: ticks/bleeps for a messenger, alert chime for payments.
 - Music: cut on the song's own downbeats with 15 ms crossfades; leave out the vocal stem. Or write the score in code (chords, pads, arp, sidechain) so it fits exactly.
 - Duck music −10 to −11 dB under every word (voice envelope, 250 ms smoothing); carve 0.9–4.2 kHz while voice speaks. **Voice ≥12–15 dB above music in 1–4 kHz**, measured.

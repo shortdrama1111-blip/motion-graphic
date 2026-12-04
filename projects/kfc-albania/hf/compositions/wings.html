@@ -1,0 +1,176 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #F5002B; font-family: "Inter", sans-serif; color: #1b1b1b; }
+    /* 5: "Me krahë / ekstra." */
+    #w-s5 { position: absolute; inset: 0; }
+    #w-lift { position: absolute; inset: 0; background: radial-gradient(55% 35% at 50% 62%, rgba(255,255,255,0.14), rgba(255,255,255,0)); }
+    #w-ghost { position: absolute; left: 0; top: 1240px; font: 400 520px/1 "Archivo Black"; color: transparent; -webkit-text-stroke: 3px rgba(255,255,255,0.10); white-space: nowrap; }
+    #w-l1 { position: absolute; left: 92px; top: 250px; font: 700 76px/1 "Inter"; color: #fff; }
+    #w-l2 { position: absolute; left: 80px; top: 340px; font: 400 182px/0.95 "Archivo Black"; color: #fff; letter-spacing: -5px; }
+    #w-disc { position: absolute; left: 170px; top: 760px; width: 740px; height: 740px; border-radius: 50%; background: #B8001F; opacity: 0.55; }
+    #w-hero { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 1150px; }
+    .w-box { position: absolute; top: 880px; width: 560px; transform-origin: 50% 100%; }
+    .w-sh { position: absolute; top: 1290px; width: 460px; height: 70px; border-radius: 50%; background: radial-gradient(closest-side, rgba(70,0,10,0.55), rgba(70,0,10,0)); }
+    #w-step { position: absolute; left: 380px; top: 1470px; width: 320px; height: 116px; border-radius: 58px; background: #fff;
+      font: 700 50px/116px "Inter"; display: flex; justify-content: space-around; box-shadow: 0 16px 30px rgba(90,0,12,0.35); }
+    #w-step > span:first-child, #w-step > span:last-child { color: #F5002B; }
+    #w-dig { position: relative; display: inline-block; width: 40px; height: 116px; overflow: hidden; }
+    #w-dig span { position: absolute; left: 0; width: 40px; text-align: center; }
+    /* 6: stripe wipe → icon */
+    #w-white { position: absolute; inset: 0; background: #FFFFFF; opacity: 0; }
+    #w-stripes { position: absolute; inset: 0; overflow: hidden; }
+    .wst { position: absolute; top: -20px; height: 1960px; width: 79px; transform-origin: 50% 0; }
+    .wst.r { background: #F5002B; } .wst.w { background: #fff; }
+    #w-icon { position: absolute; left: 390px; top: 810px; width: 300px; height: 300px; border-radius: 68px; background: #fff; opacity: 0;
+      box-shadow: 0 30px 60px rgba(90,0,12,0.22), 0 6px 14px rgba(90,0,12,0.14), inset 0 0 0 2px #F3E7E0; }
+    #w-icon img { position: absolute; left: 40px; top: 46px; width: 220px; }
+    #w-iname { position: absolute; left: 0; width: 1080px; top: 1140px; text-align: center; font: 700 40px/1 "Inter"; color: #1b1b1b; opacity: 0; }
+    /* 8: "Bëje / tënden." */
+    #w-card { position: absolute; left: 90px; top: 200px; width: 900px; height: 1300px; border-radius: 34px; background: #FFF8F0; opacity: 0;
+      box-shadow: 0 40px 80px rgba(60,0,10,0.35), 0 10px 22px rgba(60,0,10,0.25), inset 0 1px 0 #fff; overflow: hidden; }
+    #w-cin { position: absolute; inset: 0; opacity: 0; }
+    #w-c1 { position: absolute; left: 62px; top: 74px; font: 700 64px/1 "Inter"; }
+    #w-c2 { position: absolute; left: 56px; top: 150px; font: 400 140px/0.95 "Archivo Black"; color: #F5002B; letter-spacing: -4px; }
+    #w-k2 { position: absolute; left: 250px; top: 330px; width: 400px; }
+    #w-seg { position: absolute; left: 60px; top: 720px; width: 780px; height: 100px; border-radius: 50px; background: #F1E6DD; }
+    #w-knob { position: absolute; left: 6px; top: 6px; width: 384px; height: 88px; border-radius: 44px; background: #F5002B; box-shadow: 0 6px 14px rgba(160,0,20,0.3); }
+    .w-sl { position: absolute; top: 0; width: 390px; height: 100px; text-align: center; font: 700 34px/100px "Inter"; }
+    #w-sa { left: 0; color: #fff; } #w-sb { left: 390px; color: #1b1b1b; }
+    #w-sa2 { left: 0; color: #1b1b1b; opacity: 0; } #w-sb2 { left: 390px; color: #fff; opacity: 0; }
+    .w-row { position: absolute; left: 60px; width: 780px; height: 96px; border-bottom: 2px solid #EFE2D9; font: 700 38px/96px "Inter"; }
+    .w-chk { position: absolute; right: 0; top: 20px; width: 56px; height: 56px; border-radius: 16px; background: #F5002B; }
+    #w-save { position: absolute; left: 60px; top: 1120px; width: 780px; height: 110px; border-radius: 55px; background: #F5002B; color: #fff;
+      font: 700 42px/110px "Inter"; text-align: center; box-shadow: 0 10px 20px rgba(160,0,20,0.28); }
+
+    #w-cursor { position: absolute; left: 0; top: 0; width: 120px; height: 140px; transform-origin: 30% 8%; opacity: 0; z-index: 20;
+      filter: drop-shadow(0 8px 10px rgba(0,0,0,0.30)); }
+    .w-rip { position: absolute; left: 0; top: 0; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%;
+      border: 5px solid rgba(255,248,240,0.95); opacity: 0; z-index: 19; }
+    #w-rip1 { border-color: rgba(245,0,43,0.55); }
+  </style>
+
+  <div id="root" data-composition-id="wings" data-width="1080" data-height="1920">
+    <!-- 5: extra wings (0–1.36), global 4.37–5.73 -->
+    <div id="w-s5" class="clip" data-start="0" data-duration="1.4" data-track-index="1">
+      <div id="w-lift"></div>
+      <div id="w-ghost" data-layout-ignore>KRAHË</div>
+      <div id="w-l1">Me krahë</div>
+      <div id="w-l2">ekstra.</div>
+      <div id="w-disc"></div>
+      <div id="w-hero" data-layout-allow-overlap>
+        <div class="w-sh" id="w-sh1" style="left:310px"></div>
+        <div class="w-sh" id="w-sh2" style="left:480px"></div>
+        <img class="w-box" id="w-b2" src="assets/products/K3.png" style="left:430px" alt="" />
+        <img class="w-box" id="w-b1" src="assets/products/K3.png" style="left:260px" alt="" />
+      </div>
+      <div id="w-step"><span>−</span><span id="w-dig"><span id="w-d1" style="top:0">1</span><span id="w-d2" style="top:116px">2</span></span><span>+</span></div>
+    </div>
+
+    <!-- 6-7: stripes sweep, narrow into the app icon, tap (1.3–2.95) -->
+    <div id="w-s6" class="clip" data-start="1.3" data-duration="1.65" data-track-index="2" style="position:absolute; inset:0">
+      <div id="w-white"></div>
+      <div id="w-stripes">
+        <div class="wst r" style="left:0px"></div><div class="wst w" style="left:77px"></div><div class="wst r" style="left:154px"></div>
+        <div class="wst w" style="left:231px"></div><div class="wst r" style="left:308px"></div><div class="wst w" style="left:385px"></div>
+        <div class="wst r" style="left:462px"></div><div class="wst w" style="left:539px"></div><div class="wst r" style="left:616px"></div>
+        <div class="wst w" style="left:693px"></div><div class="wst r" style="left:770px"></div><div class="wst w" style="left:847px"></div>
+        <div class="wst r" style="left:924px"></div><div class="wst w" style="left:1001px"></div>
+      </div>
+      <div id="w-icon"><img src="assets/brand/KFC_Logo_2026.svg" alt="KFC" /></div>
+      <div id="w-iname">KFC</div>
+    </div>
+
+    <!-- 8: customise card (2.55–4.68) -->
+    <div id="w-s8" class="clip" data-start="2.55" data-duration="2.13" data-track-index="3" style="position:absolute; inset:0">
+      <div id="w-card" data-layout-allow-overlap>
+        <div id="w-cin">
+          <div id="w-c1">Bëje</div>
+          <div id="w-c2">tënden.</div>
+          <img id="w-k2" src="assets/products/K2.png" alt="" />
+          <div id="w-seg"><div id="w-knob"></div>
+            <div class="w-sl" id="w-sa">Receta origjinale</div><div class="w-sl" id="w-sb">Pikante</div>
+            <div class="w-sl" id="w-sa2">Receta origjinale</div><div class="w-sl" id="w-sb2">Pikante</div></div>
+          <div class="w-row" style="top:860px">Djathë ekstra<div class="w-chk"><svg viewBox="0 0 56 56" width="56" height="56"><path d="M15 29 L24 38 L41 19" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+          <div class="w-row" style="top:960px">Marule<div class="w-chk"><svg viewBox="0 0 56 56" width="56" height="56"><path d="M15 29 L24 38 L41 19" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+          <div id="w-save">Ruaj</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="w-rip" id="w-rip1"></div>
+    <div class="w-rip" id="w-rip2"></div>
+    <svg id="w-cursor" viewBox="0 0 80 92"><path d="M 30 6 C 30 1 38 1 38 6 L 38 36 L 40 36 L 40 28 C 40 23 48 23 48 28 L 48 38 L 50 38 L 50 32 C 50 27 58 27 58 32 L 58 42 L 60 42 L 60 38 C 60 33 68 33 68 38 L 68 60 C 68 75 60 86 45 86 L 38 86 C 30 86 24 82 20 76 L 7 56 C 4 50 11 45 16 50 L 30 62 Z" fill="#fff" stroke="#111" stroke-width="3.2" stroke-linejoin="round"/></svg>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const tip = (x, y) => ({ x: x - 51, y: y - 2 });
+
+      // ===== 5: red floods in (carried from the card sliding up), title + wings =====
+      tl.fromTo("#w-s5", { y: 700 }, { y: 0, duration: 0.24, ease: "power3.out" }, 0);
+      tl.fromTo("#w-ghost", { x: 80 }, { x: -320, duration: 1.4, ease: "none" }, 0);
+      tl.fromTo("#w-l1", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "power3.out" }, 0.06);
+      tl.fromTo("#w-l2", { y: 90, opacity: 0, scale: 0.9, transformOrigin: "0% 100%" }, { y: 0, opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.6)" }, 0.1);
+      tl.fromTo("#w-disc", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 0.55, duration: 0.4, ease: "power3.out" }, 0.04);
+      tl.fromTo("#w-hero", { scale: 1, rotation: -2 }, { scale: 1.06, rotation: 2, duration: 1.4, ease: "none" }, 0);
+      tl.fromTo("#w-b1", { y: 160, scale: 0.85, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.34, ease: "back.out(1.6)" }, 0.08);
+      tl.fromTo("#w-sh1", { opacity: 0, scaleX: 0.6 }, { opacity: 1, scaleX: 1, duration: 0.3 }, 0.1);
+      tl.fromTo("#w-step", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(1.6)" }, 0.22);
+      // f150 (local 0.63): stepper 1→2, the second box drops in, the first makes room
+      tl.fromTo("#w-d1", { y: 0 }, { y: -116, duration: 0.16, ease: "power2.inOut" }, 0.6);
+      tl.fromTo("#w-d2", { y: 0 }, { y: -116, duration: 0.16, ease: "power2.inOut" }, 0.6);
+      tl.fromTo("#w-b1", { x: 0 }, { x: -150, rotation: -4, duration: 0.26, ease: "power3.out", immediateRender: false }, 0.6);
+      tl.fromTo("#w-sh1", { x: 0 }, { x: -150, duration: 0.26, ease: "power3.out", immediateRender: false }, 0.6);
+      tl.fromTo("#w-b2", { x: 110, y: -1500, rotation: 10, opacity: 1 }, { y: 0, rotation: 5, duration: 0.24, ease: "power2.in" }, 0.56);
+      tl.fromTo("#w-b2", { scaleY: 1, scaleX: 1 }, { scaleY: 0.86, scaleX: 1.08, duration: 0.06, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, 0.8);
+      tl.fromTo("#w-sh2", { x: 110, opacity: 0, scaleX: 0.4 }, { opacity: 1, scaleX: 1, duration: 0.24, ease: "power2.in" }, 0.56);
+      tl.fromTo("#w-hero", { y: 0 }, { y: 14, duration: 0.05, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 0.8);
+
+      // ===== 6: stripe wipe (global 5.70 = local 1.33) =====
+      tl.fromTo(".wst", { scaleY: 0 }, { scaleY: 1, duration: 0.16, stagger: 0.018, ease: "power3.in" }, 1.3);
+      tl.fromTo("#w-white", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 1.78);
+      // stripes narrow into the icon
+      tl.fromTo("#w-stripes", { clipPath: "inset(0px 0px 0px 0px round 0px)" },
+        { clipPath: "inset(772px 352px 772px 352px round 85px)", duration: 0.24, ease: "power3.inOut" }, 1.8);
+      tl.fromTo("#w-icon", { opacity: 0, scale: 1.25 }, { opacity: 1, duration: 0.08 }, 2.0);
+      tl.fromTo("#w-stripes", { opacity: 1 }, { opacity: 0, duration: 0.06, immediateRender: false }, 2.06);
+      // ===== 7: icon settles, cursor taps (global 6.80 = local 2.43), icon opens =====
+      tl.fromTo("#w-icon", { scale: 1.25 }, { scale: 0.82, duration: 0.36, ease: "power3.out", immediateRender: false }, 2.06);
+      tl.fromTo("#w-iname", { opacity: 0, y: 20 }, { opacity: 1, y: -30, duration: 0.3, ease: "power3.out" }, 2.1);
+      tl.fromTo("#w-cursor", { ...tip(1000, 1900), opacity: 0 }, { ...tip(560, 980), opacity: 1, duration: 0.32, ease: "power3.out" }, 2.06);
+      tl.to("#w-cursor", { scale: 0.86, duration: 0.07, ease: "power2.in" }, 2.4);
+      tl.to("#w-cursor", { scale: 1, duration: 0.14, ease: "back.out(3)" }, 2.47);
+      tl.fromTo("#w-rip1", { x: 560, y: 980, scale: 0.3, opacity: 1 }, { scale: 1.4, opacity: 0, duration: 0.36, ease: "power2.out", immediateRender: false }, 2.43);
+      tl.fromTo("#w-icon", { scale: 0.82 }, { scale: 0.74, duration: 0.07, yoyo: true, repeat: 1, ease: "power2.in", immediateRender: false }, 2.43);
+      tl.to("#w-cursor", { ...tip(900, 1500), opacity: 0, duration: 0.25, ease: "power2.in" }, 2.6);
+      tl.fromTo("#w-iname", { opacity: 1 }, { opacity: 0, duration: 0.1, immediateRender: false }, 2.57);
+      // opens: the icon grows into the card while the white gives way to red
+      tl.fromTo("#w-icon", { scale: 0.82 }, { scale: 3.2, opacity: 0, duration: 0.12, ease: "power3.in", immediateRender: false }, 2.57);
+      tl.fromTo("#w-card", { scaleX: 0.273, scaleY: 0.189, y: 110 },
+        { scaleX: 1, scaleY: 1, y: 0, duration: 0.42, ease: "power3.out" }, 2.6);
+      tl.fromTo("#w-card", { opacity: 0 }, { opacity: 1, duration: 0.06, immediateRender: false }, 2.62);
+      tl.fromTo("#w-white", { opacity: 1 }, { opacity: 0, duration: 0.24, immediateRender: false }, 2.66);
+
+      // ===== 8: customise =====
+      tl.fromTo("#w-cin", { opacity: 0 }, { opacity: 1, duration: 0.14 }, 2.86);
+      tl.fromTo("#w-c2", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(1.6)" }, 2.9);
+      tl.fromTo("#w-k2", { scale: 0.8, rotation: -6 }, { scale: 1, rotation: 0, duration: 0.4, ease: "back.out(1.7)" }, 2.92);
+      tl.fromTo("#w-card", { scale: 1 }, { scale: 1.04, duration: 1.5, ease: "none", immediateRender: false }, 3.02);
+      tl.fromTo("#w-k2", { y: 0 }, { y: -14, duration: 1.3, ease: "sine.inOut", immediateRender: false }, 3.32);
+      // tap "Pikante" at global 8.20 = local 3.83; card centre-scaled 1.04 → target ≈ (750, 966)
+      tl.fromTo("#w-cursor", { ...tip(1000, 1900), opacity: 0 }, { ...tip(740, 972), opacity: 1, duration: 0.36, ease: "power3.out", immediateRender: false }, 3.4);
+      tl.to("#w-cursor", { scale: 0.86, duration: 0.07, ease: "power2.in" }, 3.8);
+      tl.to("#w-cursor", { scale: 1, duration: 0.14, ease: "back.out(3)" }, 3.87);
+      tl.fromTo("#w-rip2", { x: 740, y: 972, scale: 0.3, opacity: 1 }, { scale: 1.3, opacity: 0, duration: 0.36, ease: "power2.out", immediateRender: false }, 3.83);
+      tl.fromTo("#w-knob", { x: 0 }, { x: 390, duration: 0.24, ease: "power3.inOut" }, 3.85);
+      tl.fromTo(["#w-sa", "#w-sb"], { opacity: 1 }, { opacity: 0, duration: 0.14 }, 3.9);
+      tl.fromTo(["#w-sa2", "#w-sb2"], { opacity: 0 }, { opacity: 1, duration: 0.14 }, 3.9);
+      tl.to("#w-cursor", { ...tip(980, 1700), opacity: 0, duration: 0.22, ease: "power2.in" }, 4.2);
+      // out: the card shrinks and lands low, where the order card rises in the next scene
+      tl.fromTo("#w-card", { scale: 1.04, y: 0 }, { scale: 0.62, y: 470, duration: 0.22, ease: "power3.in", immediateRender: false }, 4.46);
+
+      window.__timelines["wings"] = tl;
+    })();
+  </script>
+</template>

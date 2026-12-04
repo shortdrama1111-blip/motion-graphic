@@ -1,0 +1,161 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #FFF8F0; font-family: "Inter", sans-serif; color: #1b1b1b; }
+    /* 14-15: ring → tile on cream */
+    #e-s14 { position: absolute; inset: 0; background: #FFF8F0; }
+    #e-glow { position: absolute; inset: 0; background: radial-gradient(50% 32% at 50% 46%, rgba(255,214,200,0.55), rgba(255,248,240,0)); }
+    #e-head { position: absolute; left: 0; width: 1080px; top: 300px; text-align: center; font: 700 46px/1 "Inter"; }
+    #e-head img { width: 74px; vertical-align: -18px; margin-right: 14px; }
+    #e-ring { position: absolute; left: 200px; top: 540px; width: 680px; height: 680px; }
+    #e-num { position: absolute; left: 0; width: 1080px; top: 780px; text-align: center; font: 400 150px/1 "Archivo Black"; color: #F5002B; letter-spacing: -4px; }
+    #e-unit { position: absolute; left: 0; width: 1080px; top: 950px; text-align: center; font: 700 44px/1 "Inter"; }
+    #e-sub { position: absolute; left: 0; width: 1080px; top: 1300px; text-align: center; font: 400 38px/1.3 "Inter"; color: #6f625b; }
+    #e-tile { position: absolute; left: 280px; top: 560px; width: 520px; height: 640px; border-radius: 34px; background: #fff; opacity: 0;
+      box-shadow: 0 30px 70px rgba(120,40,20,0.22), 0 0 0 0 rgba(255,255,255,0); }
+    #e-tile img { position: absolute; left: 110px; top: 50px; width: 300px; }
+    #e-tile-n { position: absolute; left: 0; right: 0; top: 440px; text-align: center; font: 700 52px/1 "Inter"; }
+    #e-tile-p { position: absolute; left: 0; right: 0; top: 512px; text-align: center; font: 400 54px/1 "Archivo Black"; color: #F5002B; }
+    /* 16: reward list over P04 */
+    #e-s16 { position: absolute; inset: 0; overflow: hidden; }
+    #e-p04 { position: absolute; left: 0; top: -8px; width: 1080px; height: 1935px; transform-origin: 60% 60%; }
+    #e-dim { position: absolute; inset: 0; background: rgba(40,4,0,0.30); }
+    #e-list { position: absolute; left: 90px; top: 260px; width: 900px; height: 1060px; border-radius: 34px; background: #FFF8F0;
+      box-shadow: 0 40px 80px rgba(60,0,10,0.40), 0 10px 22px rgba(60,0,10,0.25), inset 0 1px 0 #fff; overflow: hidden; }
+    #e-l1 { position: absolute; left: 62px; top: 66px; font: 700 60px/1 "Inter"; }
+    #e-l2 { position: absolute; left: 56px; top: 138px; font: 400 100px/0.95 "Archivo Black"; color: #F5002B; letter-spacing: -3px; }
+    .e-row { position: absolute; left: 40px; width: 820px; height: 200px; border-radius: 26px; }
+    .e-row img { position: absolute; left: 26px; top: 24px; height: 150px; }
+    .e-rn { position: absolute; left: 220px; top: 50px; font: 700 46px/1 "Inter"; }
+    .e-rp { position: absolute; left: 220px; top: 110px; font: 700 34px/1 "Inter"; color: #F5002B; }
+    .e-chev { position: absolute; right: 34px; top: 66px; width: 68px; height: 68px; border-radius: 34px; background: #F1E6DD; }
+    .e-sep { position: absolute; left: 66px; width: 768px; height: 2px; background: #EFE2D9; }
+    #e-r1-tint { position: absolute; inset: 0; border-radius: 26px; background: #FFE3E6; opacity: 0; }
+    #e-r1-ok { position: absolute; right: 34px; top: 66px; width: 68px; height: 68px; border-radius: 34px; background: #F5002B; opacity: 0; }
+    /* 17-18: P05 counter, big tick, bag, toast */
+    #e-s17 { position: absolute; inset: 0; overflow: hidden; }
+    #e-p05 { position: absolute; left: 0; top: -8px; width: 1080px; height: 1935px; transform-origin: 52% 56%; }
+    #e-p05w { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 52% 56%; }
+    #e-bag-logo { position: absolute; left: 450px; top: 960px; width: 230px; opacity: 0; transform: none; }
+    #e-tick { position: absolute; left: 330px; top: 750px; width: 420px; height: 420px; border-radius: 50%; background: #F5002B;
+      box-shadow: 0 30px 60px rgba(120,0,15,0.40); }
+    #e-toast { position: absolute; left: 160px; top: 230px; width: 760px; height: 124px; border-radius: 62px; background: #fff; opacity: 0;
+      box-shadow: 0 20px 44px rgba(40,0,6,0.30); font: 700 42px/124px "Inter"; z-index: 5; }
+    #e-toast i { position: absolute; left: 22px; top: 22px; width: 80px; height: 80px; border-radius: 40px; background: #F5002B; }
+    #e-toast span { position: absolute; left: 130px; }
+
+    #e-cursor { position: absolute; left: 0; top: 0; width: 120px; height: 140px; transform-origin: 30% 8%; opacity: 0; z-index: 20;
+      filter: drop-shadow(0 8px 10px rgba(0,0,0,0.30)); }
+    #e-rip { position: absolute; left: 0; top: 0; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%;
+      border: 5px solid rgba(245,0,43,0.6); opacity: 0; z-index: 19; }
+  </style>
+
+  <div id="root" data-composition-id="rewards" data-width="1080" data-height="1920">
+    <!-- 14-15: ring and tile (0–2.3), global 18.10–20.40 -->
+    <div id="e-s14" class="clip" data-start="0" data-duration="2.3" data-track-index="1">
+      <div id="e-glow"></div>
+      <div id="e-head"><img src="assets/brand/KFC_Logo_2026.svg" alt="KFC" />KFC Rewards</div>
+      <div id="e-rg" style="position:absolute; inset:0">
+      <svg id="e-ring" viewBox="0 0 680 680">
+        <circle cx="340" cy="340" r="290" fill="none" stroke="#F1DCD2" stroke-width="46" />
+        <circle id="e-arc" cx="340" cy="340" r="290" fill="none" stroke="#F5002B" stroke-width="46" stroke-linecap="round"
+          pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="0.287" transform="rotate(-90 340 340)" />
+        <g id="e-dot"><circle cx="340" cy="50" r="17" fill="#fff" stroke="#F5002B" stroke-width="7" /></g>
+      </svg>
+      <div id="e-num">2,496</div>
+      <div id="e-unit">pikë</div>
+      </div>
+      <div id="e-sub">për të preferuarat e tua</div>
+      <div id="e-tile"><img src="assets/products/K4.png" alt="" /><div id="e-tile-n">Patate</div><div id="e-tile-p">3,500 pikë</div></div>
+    </div>
+
+    <!-- 16: choose your reward over P04 (2.05–3.95) -->
+    <div id="e-s16" class="clip" data-start="2.05" data-duration="1.9" data-track-index="2">
+      <img id="e-p04" src="assets/plates/P04.jpg" alt="" />
+      <div id="e-dim"></div>
+      <div id="e-list" data-layout-allow-overlap>
+        <div id="e-l1">Zgjidh</div>
+        <div id="e-l2">shpërblimin.</div>
+        <div class="e-row" id="e-r1" style="top:300px"><div id="e-r1-tint"></div><img src="assets/products/K4.png" alt="" /><div class="e-rn">Patate</div><div class="e-rp">3,500 pikë</div><div class="e-chev"></div>
+          <div id="e-r1-ok"><svg viewBox="0 0 68 68" width="68" height="68"><path d="M19 35 L29 45 L49 24" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="e-sep" style="top:510px"></div>
+        <div class="e-row" id="e-r2" style="top:520px"><img src="assets/products/K3.png" alt="" /><div class="e-rn">Krahë pikantë</div><div class="e-rp">5,000 pikë</div><div class="e-chev"></div></div>
+        <div class="e-sep" style="top:730px"></div>
+        <div class="e-row" id="e-r3" style="top:740px"><img src="assets/products/K2.png" alt="" /><div class="e-rn">Zinger</div><div class="e-rp">7,000 pikë</div><div class="e-chev"></div></div>
+      </div>
+    </div>
+
+    <!-- 17-18: P05 counter, the tick, the bag (3.85–4.93) -->
+    <div id="e-s17" class="clip" data-start="3.85" data-duration="1.08" data-track-index="3">
+      <div id="e-p05w">
+        <img id="e-p05" src="assets/plates/P05.jpg" alt="" />
+        <img id="e-bag-logo" src="assets/brand/KFC_Logo_2026.svg" alt="KFC" />
+      </div>
+      <svg id="e-tick" viewBox="0 0 420 420"><circle cx="210" cy="210" r="210" fill="#F5002B" />
+        <path id="e-tickp" d="M118 216 L182 280 L306 150" fill="none" stroke="#fff" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"
+          pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" /></svg>
+      <div id="e-toast"><i><svg viewBox="0 0 80 80" width="80" height="80"><path d="M23 41 L35 53 L58 28" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Porosia u mor.</span></div>
+    </div>
+
+    <div id="e-rip"></div>
+    <svg id="e-cursor" viewBox="0 0 80 92"><path d="M 30 6 C 30 1 38 1 38 6 L 38 36 L 40 36 L 40 28 C 40 23 48 23 48 28 L 48 38 L 50 38 L 50 32 C 50 27 58 27 58 32 L 58 42 L 60 42 L 60 38 C 60 33 68 33 68 38 L 68 60 C 68 75 60 86 45 86 L 38 86 C 30 86 24 82 20 76 L 7 56 C 4 50 11 45 16 50 L 30 62 Z" fill="#fff" stroke="#111" stroke-width="3.2" stroke-linejoin="round"/></svg>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const tip = (x, y) => ({ x: x - 51, y: y - 2 });
+      const ringParts = "#e-rg";
+
+      // ===== 14: the card zooms into its ring; counter 2,496 → 3,500 =====
+      tl.fromTo(ringParts, { scale: 2.3, opacity: 0, transformOrigin: "540px 880px" }, { scale: 1, opacity: 1, duration: 0.34, ease: "power3.out" }, 0);
+      tl.fromTo("#e-ring", { rotation: -8, transformOrigin: "50% 50%" }, { rotation: 0, duration: 0.6, ease: "power3.out", immediateRender: false }, 0);
+      tl.fromTo(["#e-head", "#e-sub"], { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 0.12);
+      tl.fromTo("#e-arc", { attr: { "stroke-dashoffset": 0.287 } }, { attr: { "stroke-dashoffset": 0 }, duration: 1.1, ease: "power2.inOut" }, 0.15);
+      tl.fromTo("#e-dot", { rotation: 256.7, svgOrigin: "340 340" }, { rotation: 360, svgOrigin: "340 340", duration: 1.1, ease: "power2.inOut" }, 0.15);
+      const ctr = { v: 2496 };
+      tl.fromTo(ctr, { v: 2496 }, { v: 3500, duration: 1.1, ease: "power2.inOut",
+        onUpdate: () => { document.getElementById("e-num").textContent = Math.round(ctr.v).toLocaleString("en-US"); } }, 0.15);
+      tl.fromTo("#e-rg", { scale: 1 }, { scale: 1.05, duration: 0.08, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 1.26);
+      tl.fromTo("#e-glow", { opacity: 0.6 }, { opacity: 1, duration: 0.3, yoyo: true, repeat: 1 }, 1.2);
+      // ===== 15: the ring collapses into the reward tile (global 19.57 = local 1.47) =====
+      tl.fromTo(ringParts, { scale: 1, opacity: 1 }, { scale: 0.3, opacity: 0, duration: 0.2, ease: "power3.in", immediateRender: false }, 1.42);
+      tl.fromTo(["#e-head", "#e-sub"], { opacity: 1 }, { opacity: 0, duration: 0.15, immediateRender: false }, 1.42);
+      tl.fromTo("#e-tile", { scale: 1.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.36, ease: "power3.out" }, 1.52);
+      tl.fromTo("#e-tile", { boxShadow: "0 30px 70px rgba(120,40,20,0.22), 0 0 140px 40px rgba(255,255,255,1)" },
+        { boxShadow: "0 30px 70px rgba(120,40,20,0.22), 0 0 0px 0px rgba(255,255,255,0)", duration: 0.5, ease: "power2.out" }, 1.55);
+      tl.fromTo("#e-tile", { y: 0 }, { y: -16, duration: 0.3, ease: "sine.inOut", immediateRender: false }, 1.88);
+      // tile slots into the first row of the list: row 1 centre on screen = (540, 300+260+100) = (540, 660)
+      tl.fromTo("#e-tile", { scale: 1, y: -16 }, { scale: 0.36, y: -220, x: -270, opacity: 0, duration: 0.28, ease: "power3.inOut", immediateRender: false }, 2.05);
+
+      // ===== 16: the list over P04 =====
+      tl.fromTo("#e-p04", { scale: 1.08 }, { scale: 1.0, duration: 1.9, ease: "power1.out" }, 2.05);
+      tl.fromTo("#e-s16", { opacity: 0 }, { opacity: 1, duration: 0.14 }, 2.05);
+      tl.fromTo("#e-list", { y: 120, scale: 0.94 }, { y: 0, scale: 1, duration: 0.36, ease: "back.out(1.2)" }, 2.05);
+      tl.fromTo(["#e-r2", "#e-r3"], { x: 80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, stagger: 0.06, ease: "power3.out" }, 2.22);
+      tl.fromTo("#e-r1", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 2.28);
+      tl.fromTo("#e-list", { y: 0 }, { y: -20, duration: 1.4, ease: "sine.inOut", immediateRender: false }, 2.42);
+      // tap Patate at global 21.33 = local 3.23; row centre ≈ (540, 300+260+100-20*0.6) → (700, 650)
+      tl.fromTo("#e-cursor", { ...tip(1000, 1900), opacity: 0 }, { ...tip(700, 650), opacity: 1, duration: 0.36, ease: "power3.out" }, 2.8);
+      tl.to("#e-cursor", { scale: 0.86, duration: 0.07, ease: "power2.in" }, 3.2);
+      tl.to("#e-cursor", { scale: 1, duration: 0.14, ease: "back.out(3)" }, 3.27);
+      tl.fromTo("#e-rip", { x: 700, y: 650, scale: 0.3, opacity: 1 }, { scale: 1.3, opacity: 0, duration: 0.36, ease: "power2.out", immediateRender: false }, 3.23);
+      tl.fromTo("#e-r1-tint", { opacity: 0 }, { opacity: 1, duration: 0.14 }, 3.25);
+      tl.fromTo("#e-r1-ok", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(3)" }, 3.27);
+      tl.to("#e-cursor", { ...tip(980, 1800), opacity: 0, duration: 0.2, ease: "power2.in" }, 3.55);
+      // the row's tick grows at the camera → the big tick
+      tl.fromTo("#e-r1-ok", { scale: 1 }, { scale: 7, duration: 0.2, ease: "power3.in", immediateRender: false }, 3.68);
+
+      // ===== 17: big tick over the counter (global 21.93 = local 3.83) =====
+      tl.fromTo("#e-p05w", { scale: 1.12 }, { scale: 1.0, duration: 1.08, ease: "power1.out" }, 3.85);
+      tl.fromTo("#e-tick", { scale: 0.3, opacity: 1 }, { scale: 1, duration: 0.3, ease: "back.out(2.2)" }, 3.85);
+      tl.fromTo("#e-tickp", { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.2, ease: "power2.out" }, 3.95);
+      // ===== 18: tick shrinks into the toast; the bag shows the official logo (global 22.47 = local 4.37) =====
+      tl.fromTo("#e-tick", { scale: 1, x: 0, y: 0 }, { scale: 0.19, x: -318, y: -668, duration: 0.24, ease: "power3.in", immediateRender: false }, 4.3);
+      tl.fromTo("#e-tick", { opacity: 1 }, { opacity: 0, duration: 0.04, immediateRender: false }, 4.52);
+      tl.fromTo("#e-toast", { opacity: 0, y: -60, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)" }, 4.46);
+      tl.fromTo("#e-bag-logo", { opacity: 0 }, { opacity: 0.92, duration: 0.01 }, 3.85);
+
+      window.__timelines["rewards"] = tl;
+    })();
+  </script>
+</template>

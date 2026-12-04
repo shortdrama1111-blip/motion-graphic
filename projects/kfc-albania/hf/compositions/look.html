@@ -1,0 +1,246 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #F5002B; font-family: "Inter", sans-serif; color: #1b1b1b; }
+
+    /* ---------- scene A: the sunlit room (P03) + the deal card ---------- */
+    #room { position: absolute; inset: 0; overflow: hidden; }
+    #room-img { position: absolute; left: 0; top: -8px; width: 1080px; height: 1935px; transform-origin: 50% 60%; }
+    #room-shade { position: absolute; inset: 0; background: radial-gradient(70% 45% at 50% 47%, rgba(40,0,6,0.0), rgba(40,0,6,0.28)); }
+
+    #stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; perspective: 2200px; perspective-origin: 50% 46%; }
+    #deal { position: absolute; left: 130px; top: 360px; width: 820px; height: 1100px; transform-style: preserve-3d; transform-origin: 50% 50%; }
+    .face { position: absolute; inset: 0; border-radius: 34px; background: #FFF8F0; backface-visibility: hidden; overflow: hidden;
+      box-shadow: 0 40px 80px rgba(60,0,10,0.35), 0 10px 22px rgba(60,0,10,0.25), inset 0 1px 0 rgba(255,255,255,0.9); }
+    #back { transform: rotateY(180deg); }
+    #deal-shadow { position: absolute; left: 190px; top: 1420px; width: 700px; height: 90px; border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(70,10,0,0.45), rgba(70,10,0,0)); }
+
+    .t1 { position: absolute; left: 64px; font: 700 58px/1 "Inter"; color: #1b1b1b; letter-spacing: -0.5px; }
+    .t2 { position: absolute; left: 58px; font: 400 168px/0.92 "Archivo Black"; color: #F5002B; letter-spacing: -4px; }
+    .prod { position: absolute; transform-origin: 50% 100%; }
+    .prod img { display: block; width: 100%; height: auto; }
+    .cshadow { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(60,10,0,0.38), rgba(60,10,0,0)); }
+    .pill { position: absolute; height: 104px; border-radius: 52px; background: #F5002B; color: #fff;
+      font: 700 40px/104px "Inter"; text-align: center; box-shadow: 0 10px 20px rgba(160,0,20,0.28); }
+    .badge { position: absolute; left: 64px; top: 64px; height: 56px; padding: 0 26px; border-radius: 28px; background: #FFE3E6;
+      color: #D6001F; font: 700 30px/56px "Inter"; }
+    #stepper { position: absolute; left: 60px; top: 952px; width: 250px; height: 104px; border-radius: 52px; background: #fff;
+      box-shadow: inset 0 0 0 3px #EADBD3; font: 700 42px/104px "Inter"; color: #1b1b1b; display: flex; justify-content: space-around; }
+    #stepper span:first-child, #stepper span:last-child { color: #F5002B; }
+    #pill-b { left: 340px; top: 952px; width: 420px; overflow: hidden; }
+    #pill-b-ok { position: absolute; inset: 0; background: #1b1b1b; opacity: 0; }
+    #pill-b-txt, #pill-b-ok-txt { position: absolute; inset: 0; }
+    #pill-b-ok-txt { opacity: 0; }
+    #arcs { position: absolute; left: 0; top: 260px; width: 820px; height: 700px; overflow: visible; }
+    .spark { position: absolute; width: 56px; height: 56px; margin: -28px 0 0 -28px; opacity: 0; }
+
+    /* cursor + ripple (shared) */
+    #cursor { position: absolute; left: 0; top: 0; width: 120px; height: 140px; transform-origin: 30% 8%; opacity: 0; z-index: 20;
+      filter: drop-shadow(0 8px 10px rgba(0,0,0,0.30)); }
+    #ripple { position: absolute; left: 0; top: 0; opacity: 0; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%;
+      border: 5px solid rgba(255,248,240,0.95); opacity: 0; z-index: 19; }
+
+    /* ---------- stripe wipe ---------- */
+    #wipe { position: absolute; inset: 0; z-index: 30; pointer-events: none; }
+    .stp { position: absolute; top: -40px; height: 2000px; width: 78px; transform-origin: 50% 0; }
+    .stp.r { background: #F5002B; } .stp.w { background: #FFFFFF; }
+
+    /* ---------- scene B: the tray (P04) with the points card in the hand ---------- */
+    #tray { position: absolute; inset: 0; overflow: hidden; }
+    #p04 { position: absolute; left: 0; top: 0; width: 1536px; height: 2752px; transform-origin: 0 0; }
+    #p04-img { position: absolute; left: 0; top: 0; width: 1536px; height: 2752px; }
+    #pts { position: absolute; left: 0; top: 0; width: 476px; height: 742px; transform-origin: 0 0; border-radius: 26px; overflow: hidden;
+      background: linear-gradient(160deg, #FFFBF6 0%, #FFF4EA 60%, #F2E3D6 100%); }
+    #pts-shade { position: absolute; inset: 0; background: linear-gradient(200deg, rgba(255,190,120,0.10) 0%, rgba(255,255,255,0) 45%, rgba(90,40,10,0.18) 100%); }
+    #pts-logo { position: absolute; left: 34px; top: 34px; width: 86px; height: auto; }
+    #pts-name { position: absolute; left: 132px; top: 52px; font: 700 34px/1 "Inter"; color: #1b1b1b; }
+    #pts-name small { display: block; font: 400 22px/1.3 "Inter"; color: #8a7a70; margin-top: 4px; }
+    #pts-num { position: absolute; left: 32px; top: 168px; font: 400 128px/1 "Archivo Black"; color: #F5002B; letter-spacing: -3px; }
+    #pts-unit { position: absolute; left: 36px; top: 300px; font: 700 34px/1 "Inter"; color: #1b1b1b; }
+    #pts-fries { position: absolute; right: 26px; top: 330px; width: 190px; }
+    #pts-next { position: absolute; left: 36px; top: 410px; font: 700 30px/1.25 "Inter"; color: #1b1b1b; }
+    #pts-next small { display: block; font: 400 24px/1.3 "Inter"; color: #8a7a70; }
+    #pts-bar { position: absolute; left: 36px; right: 36px; top: 560px; height: 16px; border-radius: 8px; background: #F1DCD2; overflow: hidden; }
+    #pts-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; border-radius: 8px; background: #F5002B; transform-origin: 0 50%; }
+    #pts-pill { position: absolute; left: 36px; right: 36px; top: 612px; height: 86px; border-radius: 43px; background: #F5002B; color: #fff;
+      font: 700 32px/86px "Inter"; text-align: center; }
+    #thumb { position: absolute; }
+    #plus18 { position: absolute; left: 0; top: 0; padding: 0 34px; height: 96px; border-radius: 48px; background: #F5002B; color: #fff;
+      font: 400 40px/64px "Archivo Black"; opacity: 0; z-index: 12; height: 64px; padding: 0 22px; box-shadow: 0 16px 30px rgba(120,0,15,0.35); }
+  </style>
+
+  <div id="root" data-composition-id="look" data-width="1080" data-height="1920">
+
+    <!-- A: room + deal card, local 0–3.12 -->
+    <div id="room" class="clip" data-start="0" data-duration="3.12" data-track-index="1">
+      <img id="room-img" src="assets/plates/P03.jpg" alt="" />
+      <div id="room-shade"></div>
+      <div id="deal-shadow"></div>
+      <div id="stage">
+        <div id="deal" data-layout-allow-overlap>
+          <!-- front: "Oferta vetëm në / app." -->
+          <div class="face" id="front">
+            <div class="t1" style="top:78px" data-var-text="front-l1">Oferta vetëm në</div>
+            <div class="t2" style="top:150px" data-var-text="front-l2">app.</div>
+            <div class="cshadow" style="left:120px; top:830px; width:600px; height:70px"></div>
+            <div class="prod" id="fa-k4" style="left:70px; top:470px; width:270px"><img src="assets/products/K4.png" alt="" /></div>
+            <div class="prod" id="fa-k8" style="left:560px; top:410px; width:200px"><img src="assets/products/K8.png" alt="" /></div>
+            <div class="prod" id="fa-k1" style="left:235px; top:420px; width:380px"><img src="assets/products/K1.png" alt="" /></div>
+            <div class="pill" style="left:60px; top:952px; width:700px" data-var-text="front-cta">Shiko ofertat e sotme</div>
+          </div>
+          <!-- back: "Koshi për Dy" -->
+          <div class="face" id="back">
+            <div class="badge" data-var-text="back-badge">Ofertë vetëm në app</div>
+            <div class="t2" style="top:150px; font-size:142px" data-var-text="back-l1">Koshi</div>
+            <div class="t2" style="top:282px; font-size:142px" data-var-text="back-l2">për Dy.</div>
+            <svg id="arcs" viewBox="0 0 820 700">
+              <defs>
+                <mask id="arcmask" maskUnits="userSpaceOnUse" x="0" y="0" width="820" height="700">
+                  <path id="am-l" d="M 300 640 C 150 640 70 520 96 330" fill="none" stroke="#fff" stroke-width="80" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" />
+                  <path id="am-r" d="M 520 640 C 670 640 750 520 724 330" fill="none" stroke="#fff" stroke-width="80" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" />
+                </mask>
+              </defs>
+              <g mask="url(#arcmask)">
+                <path d="M 300 640 C 150 640 70 520 96 330" fill="none" stroke="#F5002B" stroke-width="40" stroke-linecap="round" />
+                <path d="M 520 640 C 670 640 750 520 724 330" fill="none" stroke="#F5002B" stroke-width="40" stroke-linecap="round" />
+              </g>
+            </svg>
+            <div class="cshadow" style="left:160px; top:860px; width:500px; height:60px"></div>
+            <div class="prod" id="fb-k1" style="left:180px; top:420px; width:460px"><img src="assets/products/K1.png" alt="" /></div>
+            <svg class="spark" id="sp1" style="left:98px; top:560px" viewBox="-10 -10 20 20"><path d="M0 -10 L2.2 -2.2 L10 0 L2.2 2.2 L0 10 L-2.2 2.2 L-10 0 L-2.2 -2.2Z" fill="#F5002B"/></svg>
+            <svg class="spark" id="sp2" style="left:724px; top:560px" viewBox="-10 -10 20 20"><path d="M0 -10 L2.2 -2.2 L10 0 L2.2 2.2 L0 10 L-2.2 2.2 L-10 0 L-2.2 -2.2Z" fill="#F5002B"/></svg>
+            <svg class="spark" id="sp3" style="left:640px; top:470px" viewBox="-10 -10 20 20"><path d="M0 -10 L2.2 -2.2 L10 0 L2.2 2.2 L0 10 L-2.2 2.2 L-10 0 L-2.2 -2.2Z" fill="#FFB400"/></svg>
+            <svg class="spark" id="sp4" style="left:170px; top:450px" viewBox="-10 -10 20 20"><path d="M0 -10 L2.2 -2.2 L10 0 L2.2 2.2 L0 10 L-2.2 2.2 L-10 0 L-2.2 -2.2Z" fill="#FFB400"/></svg>
+            <div id="stepper"><span>−</span><span>1</span><span>+</span></div>
+            <div class="pill" id="pill-b">
+              <div id="pill-b-ok"></div>
+              <div id="pill-b-txt" data-var-text="back-cta">Merre</div>
+              <div id="pill-b-ok-txt">U shtua ✓</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="ripple"></div>
+      <svg id="cursor" viewBox="0 0 80 92"><path d="M 30 6 C 30 1 38 1 38 6 L 38 36 L 40 36 L 40 28 C 40 23 48 23 48 28 L 48 38 L 50 38 L 50 32 C 50 27 58 27 58 32 L 58 42 L 60 42 L 60 38 C 60 33 68 33 68 38 L 68 60 C 68 75 60 86 45 86 L 38 86 C 30 86 24 82 20 76 L 7 56 C 4 50 11 45 16 50 L 30 62 Z" fill="#fff" stroke="#111" stroke-width="3.2" stroke-linejoin="round"/></svg>
+    </div>
+
+    <!-- B: the tray, the points card in the hand, local 3.02–4.30 -->
+    <div id="tray" class="clip" data-start="3.02" data-duration="1.28" data-track-index="2">
+      <div id="p04">
+        <img id="p04-img" src="assets/plates/P04.jpg" alt="" />
+        <div id="pts" data-layout-allow-overlap>
+          <img id="pts-logo" src="assets/brand/KFC_Logo_2026.svg" alt="KFC" />
+          <div id="pts-name">KFC Rewards<small>Pikët e tua</small></div>
+          <div id="pts-num">2,400</div>
+          <div id="pts-unit">pikë</div>
+          <img id="pts-fries" src="assets/products/K4.png" alt="" />
+          <div id="pts-next">Tjetra: patate<small>në 3,500 pikë</small></div>
+          <div id="pts-bar"><div id="pts-fill"></div></div>
+          <div id="pts-pill">Shpërblimet</div>
+          <div id="pts-shade"></div>
+        </div>
+        <img id="thumb" src="assets/plates/P04_thumb.png" alt="" />
+        <div id="plus18">+18</div>
+      </div>
+    </div>
+
+    <!-- stripe wipe, local 2.86–3.34 -->
+    <div id="wipe" class="clip" data-start="2.86" data-duration="0.48" data-track-index="3">
+      <div class="stp r" style="left:-20px"></div><div class="stp w" style="left:56px"></div>
+      <div class="stp r" style="left:132px"></div><div class="stp w" style="left:208px"></div>
+      <div class="stp r" style="left:284px"></div><div class="stp w" style="left:360px"></div>
+      <div class="stp r" style="left:436px"></div><div class="stp w" style="left:512px"></div>
+      <div class="stp r" style="left:588px"></div><div class="stp w" style="left:664px"></div>
+      <div class="stp r" style="left:740px"></div><div class="stp w" style="left:816px"></div>
+      <div class="stp r" style="left:892px"></div><div class="stp w" style="left:968px"></div>
+      <div class="stp r" style="left:1044px"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // ---- corner pin: the points card onto the blank card in P04 (prep.json, shrunk 0.97 about its centre) ----
+      const Q = [[759.7, 1407.6], [969.6, 1296.6], [1142.9, 1624.5], [933.0, 1735.5]];
+      const C = [Q.reduce((s, p) => s + p[0], 0) / 4, Q.reduce((s, p) => s + p[1], 0) / 4];
+      const D = Q.map(p => [C[0] + (p[0] - C[0]) * 0.97, C[1] + (p[1] - C[1]) * 0.97]);
+      const W = 476, H = 742, S = [[0, 0], [W, 0], [W, H], [0, H]];
+      function homography(src, dst) {
+        const A = [], b = [];
+        for (let i = 0; i < 4; i++) {
+          const [x, y] = src[i], [u, v] = dst[i];
+          A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u);
+          A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v);
+        }
+        for (let c = 0; c < 8; c++) {               // gaussian elimination
+          let p = c; for (let r = c + 1; r < 8; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r;
+          [A[c], A[p]] = [A[p], A[c]]; [b[c], b[p]] = [b[p], b[c]];
+          for (let r = 0; r < 8; r++) if (r !== c) {
+            const f = A[r][c] / A[c][c];
+            for (let k = c; k < 8; k++) A[r][k] -= f * A[c][k];
+            b[r] -= f * b[c];
+          }
+        }
+        const h = b.map((v, i) => v / A[i][i]);
+        return [h[0], h[3], 0, h[6], h[1], h[4], 0, h[7], 0, 0, 1, 0, h[2], h[5], 0, 1];
+      }
+      document.getElementById("pts").style.transform = "matrix3d(" + homography(S, D).join(",") + ")";
+      const th = document.getElementById("thumb");
+      th.style.left = "1057px"; th.style.top = "1560px"; th.style.width = "82px"; th.style.height = "81px";
+
+      // P04 framing: card centre lands on screen (540, 900); plate scale = cover × 1.4 punch-in
+      const CX = C[0], CY = C[1];
+      const frame = s => ({ x: 540 - CX * s, y: 900 - CY * s, scale: s });
+
+      const tl = gsap.timeline({ paused: true });
+
+      // ===== A: room =====
+      tl.fromTo("#room-img", { scale: 1.0, y: 0 }, { scale: 1.07, y: -30, duration: 3.12, ease: "none" }, 0);
+      tl.fromTo("#deal", { y: 170, rotationX: 16, rotationY: 8, scale: 0.9, opacity: 0 },
+        { y: 0, rotationX: 0, rotationY: 6, scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.3)" }, 0);
+      tl.fromTo("#deal-shadow", { opacity: 0, scaleX: 0.7 }, { opacity: 1, scaleX: 1, duration: 0.5, ease: "power2.out" }, 0);
+      tl.fromTo(["#fa-k4", "#fa-k1", "#fa-k8"], { scale: 0.55, y: 60, opacity: 0 },
+        { scale: 1, y: 0, opacity: 1, duration: 0.34, stagger: 0.07, ease: "back.out(1.8)" }, 0.12);
+      tl.fromTo("#deal", { rotationY: 6 }, { rotationY: -5, duration: 0.87, ease: "sine.inOut", immediateRender: false }, 0.5);
+      tl.fromTo("#deal", { y: 0 }, { y: -26, duration: 2.6, ease: "sine.inOut", immediateRender: false }, 0.5);
+      // flip at local 1.37 (f455)
+      tl.fromTo("#deal", { rotationY: -5 }, { rotationY: 180, duration: 0.42, ease: "power3.inOut", immediateRender: false }, 1.37);
+      tl.fromTo("#deal", { scale: 1 }, { scale: 0.94, duration: 0.21, ease: "power2.in", yoyo: true, repeat: 1, immediateRender: false }, 1.37);
+      tl.fromTo("#deal", { rotationY: 180 }, { rotationY: 176, duration: 1.1, ease: "sine.inOut", immediateRender: false }, 1.79);
+      // back: bucket lands, arcs draw, sparks
+      tl.fromTo("#fb-k1", { scale: 0.85, y: 30 }, { scale: 1, y: 0, duration: 0.36, ease: "back.out(2)" }, 1.7);
+            tl.fromTo(["#am-l", "#am-r"], { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.42, ease: "power2.out" }, 1.78);
+      ["#sp1", "#sp2", "#sp3", "#sp4"].forEach((s, i) => {
+        const t0 = 2.08 + i * 0.07;
+        tl.fromTo(s, { scale: 0, opacity: 0, rotation: -40 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.18, ease: "back.out(3)" }, t0);
+        tl.to(s, { scale: 0.75, opacity: 0.85, duration: 0.5, ease: "sine.inOut" }, t0 + 0.18);
+      });
+      // cursor taps "Merre": pill centre on screen ≈ (130+550, 360+1004-26) = (680, 1338); cursor tip sits at (51, 2) of its box
+      tl.fromTo("#cursor", { x: 900, y: 1880, opacity: 0 }, { x: 629, y: 1336, opacity: 1, duration: 0.42, ease: "power3.out" }, 2.05);
+      tl.to("#cursor", { scale: 0.86, duration: 0.07, ease: "power2.in" }, 2.5);
+      tl.to("#cursor", { scale: 1, duration: 0.14, ease: "back.out(3)" }, 2.57);
+      tl.fromTo("#ripple", { x: 680, y: 1338, scale: 0.3, opacity: 1 }, { scale: 1.3, opacity: 0, duration: 0.36, ease: "power2.out", immediateRender: false }, 2.53);
+      tl.fromTo("#pill-b-ok", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 2.55);
+      tl.fromTo("#pill-b-txt", { opacity: 1, y: 0 }, { opacity: 0, y: -30, duration: 0.14 }, 2.55);
+      tl.fromTo("#pill-b-ok-txt", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 2.6);
+      tl.to("#cursor", { x: 760, y: 1500, opacity: 0, duration: 0.3, ease: "power2.in" }, 2.72);
+
+      // ===== stripe wipe: in 2.86–3.03 (top → down), out 3.05–3.32 (from the bottom) =====
+      tl.fromTo(".stp", { scaleY: 0, transformOrigin: "50% 0%" }, { scaleY: 1, duration: 0.13, stagger: 0.003, ease: "power3.in" }, 2.86);
+      tl.fromTo(".stp", { scaleY: 1, transformOrigin: "50% 100%" },
+        { scaleY: 0, transformOrigin: "50% 100%", duration: 0.18, stagger: 0.003, ease: "power3.out", immediateRender: false }, 3.06);
+
+      // ===== B: tray, card in hand =====
+      const s0 = 0.7031 * 1.80, s1 = 0.7031 * 1.88, s2 = 0.7031 * 2.40;
+      tl.fromTo("#p04", frame(s0 * 1.05), { ...frame(s1), duration: 0.95, ease: "power2.out" }, 3.02);
+      tl.fromTo("#p04", frame(s1), { ...frame(s2), duration: 0.32, ease: "power3.in", immediateRender: false }, 3.98);
+      tl.fromTo("#pts-fill", { scaleX: 0.686 }, { scaleX: 0.691, duration: 0.3, ease: "power2.out" }, 3.6);
+      const ctr = { v: 2400 };
+      tl.fromTo(ctr, { v: 2400 }, { v: 2418, duration: 0.34, ease: "power2.out",
+        onUpdate: () => { document.getElementById("pts-num").textContent = Math.round(ctr.v).toLocaleString("en-US"); } }, 3.6);
+      tl.fromTo("#plus18", { x: 940, y: 1300, scale: 0.4, opacity: 0 }, { x: 975, y: 1245, scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.2)" }, 3.48);
+      tl.to("#plus18", { y: 1215, opacity: 0, duration: 0.3, ease: "power2.in" }, 3.86);
+
+      window.__timelines["look"] = tl;
+    })();
+  </script>
+</template>

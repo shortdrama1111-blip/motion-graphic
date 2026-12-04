@@ -1,0 +1,73 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #F5002B; font-family: "Inter", sans-serif; color: #fff; }
+    /* 22: hero from above */
+    #n-s22 { position: absolute; inset: 0; overflow: hidden; }
+    #n-p08 { position: absolute; left: 0; top: -8px; width: 1080px; height: 1935px; transform-origin: 70% 62%; }
+    #n-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(40,0,6,0.38), rgba(40,0,6,0) 38%); }
+    .n-w { position: absolute; top: 210px; font: 700 80px/1 "Inter"; color: #fff; text-shadow: 0 6px 30px rgba(60,0,8,0.35); }
+    #n-big { position: absolute; left: 70px; top: 300px; font: 400 240px/1 "Archivo Black"; color: #fff; letter-spacing: -8px;
+      text-shadow: 0 10px 40px rgba(60,0,8,0.35); transform-origin: 0% 80%; }
+    #n-heart { position: absolute; left: 760px; top: 1080px; width: 110px; height: 100px; opacity: 0; }
+    #n-red { position: absolute; inset: 0; background: #F5002B; opacity: 0; }
+    /* 23: logo */
+    #n-s23 { position: absolute; inset: 0; }
+    #n-lift { position: absolute; inset: 0; background: radial-gradient(50% 32% at 50% 42%, rgba(255,255,255,0.16), rgba(255,255,255,0)); }
+    #n-logo { position: absolute; left: 260px; top: 520px; width: 560px; height: auto; }
+    #n-slogan { position: absolute; left: 0; width: 1080px; top: 1110px; text-align: center; font: 700 56px/1 "Inter"; color: #fff; }
+    #n-get { position: absolute; left: 230px; top: 1220px; width: 620px; height: 104px; border-radius: 52px; background: #fff; color: #F5002B;
+      font: 700 38px/104px "Inter"; text-align: center; }
+    #n-spec { position: absolute; left: 0; width: 1080px; top: 1500px; text-align: center; font: 400 28px/1 "Inter"; color: rgba(255,255,255,0.78); }
+  </style>
+
+  <div id="root" data-composition-id="end" data-width="1080" data-height="1920">
+    <!-- 22: "Pak më shumë qejf." over P08 (0–2.8), global 28.98–31.78 -->
+    <div id="n-s22" class="clip" data-start="0" data-duration="2.8" data-track-index="1">
+      <img id="n-p08" src="assets/plates/P08.jpg" alt="" />
+      <div id="n-shade"></div>
+      <div class="n-w" id="n-w1" style="left:78px">Pak</div>
+      <div class="n-w" id="n-w2" style="left:268px">më</div>
+      <div class="n-w" id="n-w3" style="left:410px">shumë</div>
+      <div id="n-big">qejf.</div>
+      <svg id="n-heart" viewBox="0 0 110 100"><path d="M55 96 C 20 70 4 50 4 30 C 4 14 17 4 31 4 C 42 4 50 10 55 19 C 60 10 68 4 79 4 C 93 4 106 14 106 30 C 106 50 90 70 55 96 Z" fill="#fff" /></svg>
+      <div id="n-red"></div>
+    </div>
+
+    <!-- 23: logo end card (2.62–5.02), global 31.60–34.00 -->
+    <div id="n-s23" class="clip" data-start="2.62" data-duration="2.4" data-track-index="2">
+      <div id="n-lift"></div>
+      <img id="n-logo" src="assets/brand/KFC_Logo_2026.svg" alt="KFC" />
+      <div id="n-slogan">It's finger lickin' good.</div>
+      <div id="n-get">Shkarko aplikacionin KFC</div>
+      <div id="n-spec">Spec ad · not affiliated with KFC</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // ===== 22: pushed through from the card; drift + 3° rotate; words write on =====
+      tl.fromTo("#n-p08", { scale: 1.3, rotation: -1.5 }, { scale: 1.12, rotation: 0, duration: 0.45, ease: "power3.out" }, 0);
+      tl.fromTo("#n-p08", { scale: 1.12, rotation: 0 }, { scale: 1.04, rotation: 1.5, duration: 2.35, ease: "none", immediateRender: false }, 0.45);
+      ["#n-w1", "#n-w2", "#n-w3"].forEach((w, i) => {
+        tl.fromTo(w, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.24, ease: "power3.out" }, 0.4 + i * 0.16);
+      });
+      tl.fromTo("#n-big", { scale: 1.25, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 0.92);
+      tl.fromTo("#n-big", { scale: 1 }, { scale: 1.03, duration: 1.4, ease: "sine.inOut", immediateRender: false }, 1.22);
+      tl.fromTo("#n-heart", { y: 0, x: 0, scale: 0.3, opacity: 0 }, { y: -40, scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.4)" }, 1.3);
+      tl.fromTo("#n-heart", { y: -40, x: 0 }, { y: -420, x: -60, rotation: -12, duration: 1.0, ease: "sine.in", immediateRender: false }, 1.6);
+      tl.fromTo("#n-heart", { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, 2.3);
+      // the breath: plate fades to red (150 ms)
+      tl.fromTo("#n-red", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power1.in" }, 2.62);
+
+      // ===== 23: logo (global 31.75 = local 2.77), pixel-exact at rest from global 32.5 = local 3.52 =====
+      tl.fromTo("#n-logo", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: "power3.out" }, 2.8);
+      tl.fromTo("#n-lift", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1.1, duration: 2.2, ease: "sine.out" }, 2.8);
+      tl.fromTo("#n-slogan", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 3.3);
+      tl.fromTo("#n-get", { y: 30, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 3.5);
+      tl.fromTo("#n-spec", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 3.7);
+
+      window.__timelines["end"] = tl;
+    })();
+  </script>
+</template>

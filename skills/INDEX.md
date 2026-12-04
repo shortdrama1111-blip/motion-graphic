@@ -33,3 +33,4 @@ Reusable motion techniques. One file per skill, named `kebab-case.md`, using `_T
 | [music-drop-alignment](music-drop-alignment.md) | audio | librosa | Offset the track so its drop hits the visual drop; duck under voice |
 | [premium-sfx](premium-sfx.md) | audio | numpy | Few designed sounds + room reverb; no UI pops/dings |
 | [continuous-zoom-journey](continuous-zoom-journey.md) | camera/transition | Canvas 2D | One camera across scales (heart line → planet → orbit → type); monotone log-zoom keys, line→horizon and planet→full-stop hand-overs |
+| [brand-app-ad-recreation](brand-app-ad-recreation.md) | pipeline/product | HyperFrames+OpenCV+numpy | **Quality bar (KFC, 2026-12-04).** Reference → beat sheet at its timings → user plates → corner-pinned cards, brand-pattern wipe, carried UI cards; few SFX |
